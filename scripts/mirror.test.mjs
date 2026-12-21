@@ -88,6 +88,32 @@ test("escapes markup and link-breaking characters in generated markdown", () => 
   assert.match(generated.readme, /Line one Line two\./);
 });
 
+test("preserves an optional story and rejects oversized story fields", () => {
+  const story = {
+    whyBuilt: "Why",
+    problem: "Problem",
+    statusQuo: "Status quo",
+    engineeringAnswer: "Answer",
+    architecture: "Architecture",
+    features: ["One", "Two"],
+  };
+  const clean = sanitizeExport({
+    schemaVersion: 1,
+    generatedAt: null,
+    entries: [{ ...entry, story }],
+  });
+  assert.deepEqual(clean.entries[0].story, story);
+  assert.throws(
+    () =>
+      sanitizeExport({
+        schemaVersion: 1,
+        generatedAt: null,
+        entries: [{ ...entry, story: { ...story, features: Array(9).fill("x") } }],
+      }),
+    /story\.features/,
+  );
+});
+
 test("rejects non-v1 exports, duplicates, and private-only shapes", () => {
   assert.throws(() => sanitizeExport({ schemaVersion: 2, entries: [] }), /schemaVersion/);
   assert.throws(

@@ -49,6 +49,7 @@ Inspect only the project repository and public pages, not secret files. Gather:
 | `licenseEvidenceUrl` | yes | Direct public link proving that level |
 | `languages` | yes | 1..8 codes from the language list below |
 | `tags` | yes | 1..8 slugs from the tag list below |
+| `story` | no | Optional object: five story fields plus up to 8 features |
 | `submitterName` | yes | 1..100 chars, person submitting |
 | `submitterEmail` | yes | Valid email, 3..254 chars, private |
 | `company` | yes | Must be the empty string `""` (honeypot) |
@@ -56,6 +57,22 @@ Inspect only the project repository and public pages, not secret files. Gather:
 
 Descriptions must be plain text: no HTML tags (`<` or `>`), no control
 characters, no marketing filler.
+
+### Optional project story
+
+The detail page can show a richer story. Every field is optional; leave them
+out when the owner does not provide them. WaqfTech can draft them from the
+public repository during manual review. Fill only facts supported by the
+repository, docs, or public site; never invent metrics or claims.
+
+- `story.whyBuilt` (<=1000 chars): لماذا بُني هذا المشروع؟
+- `story.problem` (<=1000 chars): الحاجة والمشكلة
+- `story.statusQuo` (<=1000 chars): تحدي الواقع القائم
+- `story.engineeringAnswer` (<=1000 chars): الجواب الهندسي
+- `story.architecture` (<=1000 chars): الحل التقني والمعماري
+- `story.features` (<=8 items, each <=240 chars): المواصفات والوظائف الرئيسية
+
+Plain text only, same markup ban and control-character rules as descriptions.
 
 ### Waqf-DPL levels
 
@@ -132,6 +149,14 @@ Idempotency-Key: <8..128 chars from [A-Za-z0-9_-]>
   "licenseEvidenceUrl": "https://github.com/example/project/blob/main/LICENSE.md",
   "languages": ["ar", "en"],
   "tags": ["tools", "open-source"],
+  "story": {
+    "whyBuilt": "لماذا بُني هذا المشروع؟",
+    "problem": "الحاجة والمشكلة",
+    "statusQuo": "تحدي الواقع القائم",
+    "engineeringAnswer": "الجواب الهندسي",
+    "architecture": "الحل التقني والمعماري",
+    "features": ["المواصفة الأولى", "المواصفة الثانية"]
+  },
   "submitterName": "Owner Name",
   "submitterEmail": "owner@example.org",
   "company": "",
