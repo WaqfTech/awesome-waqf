@@ -13,13 +13,13 @@
 
 ## المحتويات
 
-- [القرآن وعلومه](#القرآن-وعلومه)
+- [لا توجد أعمال معتمدة بعد](#لا-توجد-أعمال-معتمدة-بعد)
 
 ## الأعمال المعتمدة
 
-### القرآن وعلومه
+### لا توجد أعمال معتمدة بعد
 
-- [Monthly Quran](https://hadealahmad.github.io/MonthlyQuran) - القرآن الشهري تطبيق ويب تقدمي وإضافات لمتصفحات وتطبيق أندرويد لمتابعة حفظ القرآن الكريم وفق جدول مراجعة من سبع محطات مبني على مبادئ تثبيت الذاكرة. يضم مصحف المدينة بخط ١٥ سطراً، ووضع الاختبار بتمويه الكلمات، واستماعاً بتلاوة متزامنة مع إبراز الكلمات، وحفظاً محلياً يعمل دون اتصال، مع نسخ احتياطي وتصدير للبيانات. الرخصة: `WaqfDPL-Isnad 1.0`. الوسوم: `تعليم`، `مفتوح المصدر`، `القرآن`، `أدوات`.
+لم تُعتمد أي أعمال بعد. قدّم عملاً مرخّصاً برخصة Waqf-DPL عبر مسار المراجعة في https://waqftech.org/directory/submit.
 
 ## المساهمة
 
@@ -57,13 +57,13 @@ This repository is a generated public mirror of approved entries. Do not edit `R
 
 ## Contents
 
-- [Quran & Sciences](#quran-sciences)
+- [No approved works yet](#no-approved-works-yet)
 
 ## Entries
 
-### Quran & Sciences
+### No approved works yet
 
-- [Monthly Quran](https://hadealahmad.github.io/MonthlyQuran) - Monthly Quran is a cross-platform Progressive Web App, Chrome extension, Firefox add-on, and Android app for tracking Quran memorization with a 7-station spaced repetition schedule. It includes a 15-line Madina Mushaf reader, self-test blur mode, synchronized recitation audio with word highlighting, offline-first local storage, and JSON backup and export. License: `WaqfDPL-Isnad 1.0`. Tags: `Education`, `Open Source`, `Quran`, `Tools`.
+No entries have been approved yet. Submit a Waqf-DPL work through the review flow at https://waqftech.org/directory/submit.
 
 ## Contributing
 

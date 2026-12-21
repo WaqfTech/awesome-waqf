@@ -1,32 +1,5 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-21T16:23:12.000Z",
-  "entries": [
-    {
-      "id": "3c83c5dc-f8f3-405e-9e00-8e4cfb92448f",
-      "slug": "monthly-quran",
-      "name": "Monthly Quran",
-      "url": "https://hadealahmad.github.io/MonthlyQuran/",
-      "repoUrl": "https://github.com/hadealahmad/MonthlyQuran",
-      "descriptionAr": "القرآن الشهري تطبيق ويب تقدمي وإضافات لمتصفحات وتطبيق أندرويد لمتابعة حفظ القرآن الكريم وفق جدول مراجعة من سبع محطات مبني على مبادئ تثبيت الذاكرة. يضم مصحف المدينة بخط ١٥ سطراً، ووضع الاختبار بتمويه الكلمات، واستماعاً بتلاوة متزامنة مع إبراز الكلمات، وحفظاً محلياً يعمل دون اتصال، مع نسخ احتياطي وتصدير للبيانات.",
-      "descriptionEn": "Monthly Quran is a cross-platform Progressive Web App, Chrome extension, Firefox add-on, and Android app for tracking Quran memorization with a 7-station spaced repetition schedule. It includes a 15-line Madina Mushaf reader, self-test blur mode, synchronized recitation audio with word highlighting, offline-first local storage, and JSON backup and export.",
-      "category": "quran",
-      "licenseLevel": "WaqfDPL-Isnad 1.0",
-      "licenseEvidenceUrl": "https://github.com/hadealahmad/MonthlyQuran/blob/main/LICENSE.md",
-      "languages": [
-        "ar",
-        "en"
-      ],
-      "tags": [
-        "education",
-        "open-source",
-        "quran",
-        "tools"
-      ],
-      "story": null,
-      "addedAt": "2026-12-21T16:22:33.297Z",
-      "approvedAt": "2026-12-21T16:23:12.000Z",
-      "updatedAt": "2026-12-21T16:23:12.000Z"
-    }
-  ]
+  "generatedAt": null,
+  "entries": []
 }
