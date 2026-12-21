@@ -1,4 +1,4 @@
-# AGENTS.md — Submit a project to the Awesome Waqf directory
+# AGENTS.md: Submit a project to the Awesome Waqf directory
 
 This file is for an AI coding agent asked to submit its project to the
 WaqfTech digital waqf directory at https://waqftech.org/directory.
