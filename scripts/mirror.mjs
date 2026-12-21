@@ -308,10 +308,18 @@ async function fetchDirectory() {
   const timeout = setTimeout(() => controller.abort(), 20000);
   try {
     const response = await fetch(SOURCE_URL, {
-      headers: { accept: "application/json", "user-agent": "awesome-waqf-mirror" },
+      headers: {
+        accept: "application/json",
+        "accept-language": "en-US,en;q=0.9",
+        "cache-control": "no-cache",
+        "user-agent": "Mozilla/5.0 (compatible; WaqfTechDirectoryMirror/1.0; +https://waqftech.org/directory)",
+      },
       signal: controller.signal,
     });
-    if (!response.ok) throw new Error(`directory export returned HTTP ${response.status}`);
+    if (!response.ok) {
+      const detail = (await response.text()).replace(/\s+/g, " ").slice(0, 200);
+      throw new Error(`directory export returned HTTP ${response.status}: ${detail}`);
+    }
     return await response.json();
   } finally {
     clearTimeout(timeout);
