@@ -295,8 +295,8 @@ function renderLanguageSection(directory, grouped, categoriesPresent, lang) {
     ar ? "## المساهمة" : "## Contributing",
     "",
     ar
-      ? "قدّم عملاً عبر https://waqftech.org/directory/submit. يُراجع كل طلب بشرياً قبل ظهوره هنا؛ لا تقبل هذه المرآة تعديلات مباشرة على الإدخالات."
-      : "Submit a work through https://waqftech.org/directory/submit. Every submission is reviewed by a person before it appears here; this mirror does not accept direct entry edits.",
+      ? "قدّم عملاً عبر https://waqftech.org/directory/submit. يُراجع كل طلب بشرياً قبل ظهوره هنا؛ لا تقبل هذه المرآة تعديلات مباشرة على الإدخالات.\n\nللأدوات الذكية: مرّر [AGENTS.md](./AGENTS.md) إلى وكيلك البرمجي لتجهيز الطلب والتحقق من الرخصة قبل الإرسال."
+      : "Submit a work through https://waqftech.org/directory/submit. Every submission is reviewed by a person before it appears here; this mirror does not accept direct entry edits.\n\nFor AI agents: pass [AGENTS.md](./AGENTS.md) to your coding agent to prepare and verify the submission before sending.",
     "",
     ar ? "## الرخصة" : "## License",
     "",
