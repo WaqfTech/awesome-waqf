@@ -8,4 +8,4 @@
 
 ## Approved entries
 
-No approved works yet.
+- [Monthly Quran](https://hadealahmad.github.io/MonthlyQuran) - Monthly Quran is a cross-platform Progressive Web App, Chrome extension, Firefox add-on, and Android app for tracking Quran memorization with a 7-station spaced repetition schedule. It includes a 15-line Madina Mushaf reader, self-test blur mode, synchronized recitation audio with word highlighting, offline-first local storage, and JSON backup and export. (License: WaqfDPL-Isnad 1.0; tags: education, open-source, quran, tools)
