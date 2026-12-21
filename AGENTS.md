@@ -19,7 +19,12 @@ published; a human at WaqfTech reviews every submission.
   URL, submitter name, or submitter email.
 - The project must actually use the Waqf Digital Public License (Waqf-DPL).
   Read the repository's `LICENSE.md` or license page first. If the level is
-  absent or ambiguous, stop and ask the owner. Do not guess.
+  absent or ambiguous, stop and ask the owner. Do not guess. A footer or README
+  saying "Waqf-DPL 1.0" is not the exact level or the evidence URL.
+- This directory is for community projects. WaqfTech's own built, run, and
+  maintained projects belong on https://waqftech.org/projects, not here. If the
+  repository or site says WaqfTech owns or maintains the project, stop and tell
+  the owner instead of submitting it to `/directory`.
 - Never include secrets, private repository URLs, private IPs, localhost, URL
   shorteners, or tracking-redirect links in the submission.
 - Never commit the submitter's email or any submission body to Git.

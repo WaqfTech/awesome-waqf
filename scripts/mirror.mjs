@@ -330,6 +330,18 @@ function renderLanguageSection(directory, grouped, categoriesPresent, lang) {
       ? "قدّم عملاً عبر https://waqftech.org/directory/submit. يُراجع كل طلب بشرياً قبل ظهوره هنا؛ لا تقبل هذه المرآة تعديلات مباشرة على الإدخالات.\n\nللأدوات الذكية: مرّر [AGENTS.md](https://waqftech.org/directory/AGENTS.md) إلى وكيلك البرمجي لتجهيز الطلب والتحقق من الرخصة قبل الإرسال."
       : "Submit a work through https://waqftech.org/directory/submit. Every submission is reviewed by a person before it appears here; this mirror does not accept direct entry edits.\n\nFor AI agents: pass [AGENTS.md](https://waqftech.org/directory/AGENTS.md) to your coding agent to prepare and verify the submission before sending.",
     "",
+    ar ? "### استخدم وكيلاً برمجياً" : "### Use an agent",
+    "",
+    ar
+      ? "انسخ هذا الطلب إلى وكيلك البرمجي بعد استبدال القيم بين القوسين:"
+      : "Copy this prompt to your coding agent after replacing the bracketed values:",
+    "",
+    "```text",
+    ar
+      ? "اقرأ https://waqftech.org/directory/AGENTS.md ثم جهّز طلب إدراج مشروعي في دليل وقف تك.\nالمستودع العام: <رابط المستودع العام>\nالموقع العام: <رابط المشروع>\nاجمع الحقول المطلوبة، واسألني عن أي معلومة ناقصة (مثل مستوى الرخصة أو بيانات التواصل)، واعرض عليّ الطلب النهائي قبل الإرسال. لا ترسل الطلب ولا تخترع أي بيانات دون موافقتي."
+      : "Read https://waqftech.org/directory/AGENTS.md and prepare a directory submission for my project.\nPublic repository: <public repository URL>\nPublic site: <project URL>\nCollect the required fields, ask me for anything missing (such as the exact Waqf-DPL level or contact details), and show me the final payload before submitting. Do not submit or invent facts without my confirmation.",
+    "```",
+    "",
     ar ? "## الرخصة" : "## License",
     "",
     ar
