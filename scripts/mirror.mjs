@@ -1,0 +1,335 @@
+#!/usr/bin/env node
+/**
+ * Generate README.md, index.json, and llms.txt from the approved-only
+ * WaqfTech directory export.
+ *
+ * Default source: https://waqftech.org/directory.json
+ * Local test override: DIRECTORY_INPUT=/path/to/directory.json
+ */
+import { readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const SOURCE_URL = process.env.DIRECTORY_URL ?? "https://waqftech.org/directory.json";
+
+const CATEGORY_LABELS = {
+  quran: "Quran & Sciences",
+  hadith: "Hadith",
+  fiqh: "Fiqh",
+  education: "Education",
+  library: "Libraries",
+  audio: "Audio",
+  video: "Video",
+  publishing: "Publishing",
+  tools: "Tools",
+  research: "Research",
+  other: "Other",
+};
+
+const CATEGORY_ORDER = Object.keys(CATEGORY_LABELS);
+
+const ENTRY_KEYS = [
+  "id",
+  "slug",
+  "name",
+  "url",
+  "repoUrl",
+  "descriptionAr",
+  "descriptionEn",
+  "category",
+  "licenseLevel",
+  "licenseEvidenceUrl",
+  "languages",
+  "tags",
+  "addedAt",
+  "approvedAt",
+  "updatedAt",
+];
+
+function fail(message) {
+  throw new Error(`Invalid directory export: ${message}`);
+}
+
+function isRecord(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isStringArray(value) {
+  return Array.isArray(value) && value.every((item) => typeof item === "string");
+}
+
+function requireString(entry, field) {
+  if (typeof entry[field] !== "string" || entry[field].trim() === "") {
+    fail(`${entry.id ?? "entry"}.${field} must be a non-empty string`);
+  }
+  return entry[field];
+}
+
+function validateUrl(value, field, id, allowNull = false) {
+  if (value === null && allowNull) return null;
+  if (typeof value !== "string") fail(`${id}.${field} must be a URL`);
+  let parsed;
+  try {
+    parsed = new URL(value);
+  } catch {
+    fail(`${id}.${field} is not a valid URL`);
+  }
+  if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+    fail(`${id}.${field} must use http or https`);
+  }
+  return parsed.href;
+}
+
+/**
+ * Validate the export and return a clean public copy with only allowlisted
+ * fields. Private admin fields can never leak into the mirror.
+ */
+export function sanitizeExport(input) {
+  if (!isRecord(input)) fail("document must be an object");
+  if (input.schemaVersion !== 1) fail("schemaVersion must be 1");
+  if (!Array.isArray(input.entries)) fail("entries must be an array");
+  if (input.generatedAt !== null && typeof input.generatedAt !== "string") {
+    fail("generatedAt must be a string or null");
+  }
+
+  const byId = new Set();
+  const byUrl = new Set();
+  const entries = input.entries.map((raw) => {
+    if (!isRecord(raw)) fail("entry must be an object");
+    const id = requireString(raw, "id");
+    if (byId.has(id)) fail(`duplicate id ${id}`);
+    byId.add(id);
+    const slug = requireString(raw, "slug");
+    const name = requireString(raw, "name");
+    const url = validateUrl(raw.url, "url", id);
+    if (byUrl.has(url.replace(/\/$/, ""))) fail(`duplicate url ${url}`);
+    byUrl.add(url.replace(/\/$/, ""));
+    const repoUrl = validateUrl(raw.repoUrl ?? null, "repoUrl", id, true);
+    const licenseEvidenceUrl = validateUrl(
+      raw.licenseEvidenceUrl,
+      "licenseEvidenceUrl",
+      id,
+    );
+    const category = requireString(raw, "category");
+    if (!Object.hasOwn(CATEGORY_LABELS, category)) {
+      fail(`${id}.category is not recognised`);
+    }
+    const licenseLevel = requireString(raw, "licenseLevel");
+    if (!licenseLevel.startsWith("WaqfDPL-")) {
+      fail(`${id}.licenseLevel is not a Waqf-DPL level`);
+    }
+    const languages = raw.languages;
+    if (!isStringArray(languages) || languages.length === 0) {
+      fail(`${id}.languages must be a non-empty list`);
+    }
+    const tags = raw.tags;
+    if (!isStringArray(tags)) fail(`${id}.tags must be a list`);
+    const clean = {
+      id,
+      slug,
+      name,
+      url,
+      repoUrl,
+      descriptionAr: requireString(raw, "descriptionAr"),
+      descriptionEn: typeof raw.descriptionEn === "string" ? raw.descriptionEn : "",
+      category,
+      licenseLevel,
+      licenseEvidenceUrl,
+      languages: [...languages].sort(),
+      tags: [...new Set(tags)].sort(),
+      addedAt: requireString(raw, "addedAt"),
+      approvedAt: typeof raw.approvedAt === "string" ? raw.approvedAt : null,
+      updatedAt: requireString(raw, "updatedAt"),
+    };
+    for (const key of Object.keys(clean)) {
+      if (!ENTRY_KEYS.includes(key)) fail(`unexpected field ${key}`);
+    }
+    return clean;
+  });
+
+  entries.sort((a, b) => {
+    const approvedA = a.approvedAt ?? "";
+    const approvedB = b.approvedAt ?? "";
+    if (approvedA !== approvedB) return approvedA < approvedB ? 1 : -1;
+    return a.name < b.name ? -1 : a.name > b.name ? 1 : a.id < b.id ? -1 : 1;
+  });
+
+  return {
+    schemaVersion: 1,
+    generatedAt: input.generatedAt,
+    entries,
+  };
+}
+
+function escapeInline(value) {
+  return String(value)
+    .replace(/\s+/g, " ")
+    .trim()
+    .replaceAll("\\", "\\\\")
+    .replaceAll("[", "\\[")
+    .replaceAll("]", "\\]")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;");
+}
+
+function sentence(value) {
+  const text = escapeInline(value);
+  return /[.!?]$/.test(text) ? text : `${text}.`;
+}
+
+function linkTarget(url) {
+  return url
+    .replace(/\/+$/, "")
+    .replaceAll("(", "%28")
+    .replaceAll(")", "%29");
+}
+
+function slugifyHeading(label) {
+  return label
+    .toLowerCase()
+    .replace(/&/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+export function renderReadme(directory) {
+  const grouped = new Map();
+  for (const entry of directory.entries) {
+    const list = grouped.get(entry.category) ?? [];
+    list.push(entry);
+    grouped.set(entry.category, list);
+  }
+
+  const categoriesPresent = CATEGORY_ORDER.filter((key) => grouped.has(key));
+  const lines = [
+    "# Awesome Waqf [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)",
+    "",
+    "> A curated list of digital works endowed under the Waqf Digital Public License (Waqf-DPL), generated from the WaqfTech directory.",
+    "",
+    "Browse the live directory at [waqftech.org/directory](https://waqftech.org/directory) and submit a project at [waqftech.org/directory/submit](https://waqftech.org/directory/submit).",
+    "",
+    "This repository is a generated public mirror of approved entries. Do not edit `README.md`, `index.json`, or `llms.txt` by hand; edit the source data through the WaqfTech review flow instead.",
+    "",
+    "## Contents",
+    "",
+  ];
+
+  if (categoriesPresent.length === 0) {
+    lines.push("- [No approved works yet](#no-approved-works-yet)");
+  } else {
+    for (const category of categoriesPresent) {
+      const label = CATEGORY_LABELS[category];
+      lines.push(`- [${label}](#${slugifyHeading(label)})`);
+    }
+  }
+
+  lines.push("", "## Entries", "");
+
+  if (categoriesPresent.length === 0) {
+    lines.push(
+      "### No approved works yet",
+      "",
+      "No entries have been approved yet. Submit a Waqf-DPL work through the review flow at https://waqftech.org/directory/submit.",
+      "",
+    );
+  } else {
+    for (const category of categoriesPresent) {
+      const label = CATEGORY_LABELS[category];
+      lines.push(`### ${label}`, "");
+      for (const entry of grouped.get(category) ?? []) {
+        const name = escapeInline(entry.name);
+        const url = linkTarget(entry.url);
+        const description = sentence(entry.descriptionEn || entry.descriptionAr);
+        const tags = entry.tags.length > 0 ? ` Tags: ${entry.tags.map((tag) => `\`${escapeInline(tag)}\``).join(", ")}.` : "";
+        lines.push(
+          `- [${name}](${url}) - ${description} License: \`${escapeInline(entry.licenseLevel)}\`.${tags}`,
+        );
+      }
+      lines.push("");
+    }
+  }
+
+  lines.push(
+    "## Contributing",
+    "",
+    "Submit a work through https://waqftech.org/directory/submit. Every submission is reviewed by a person before it appears here; this mirror does not accept direct entry edits.",
+    "",
+    "## License",
+    "",
+    "Each listed work keeps the Waqf-DPL level shown beside it. The license evidence link in `index.json` points to the work's own license file.",
+    "",
+  );
+  return lines.join("\n");
+}
+
+export function renderLlms(directory) {
+  const lines = [
+    "# Awesome Waqf",
+    "",
+    "> A generated mirror of digital works approved in the WaqfTech directory under the Waqf Digital Public License (Waqf-DPL).",
+    "",
+    "- Live directory: https://waqftech.org/directory",
+    "- Submit a project: https://waqftech.org/directory/submit",
+    "- Machine-readable export: https://waqftech.org/directory.json",
+    "",
+    "## Approved entries",
+    "",
+  ];
+  if (directory.entries.length === 0) {
+    lines.push("No approved works yet.");
+  } else {
+    for (const entry of directory.entries) {
+      const summary = escapeInline(entry.descriptionEn || entry.descriptionAr);
+      lines.push(
+        `- [${escapeInline(entry.name)}](${linkTarget(entry.url)}) - ${summary} (License: ${escapeInline(entry.licenseLevel)}; tags: ${entry.tags.join(", ") || "none"})`,
+      );
+    }
+  }
+  lines.push("");
+  return lines.join("\n");
+}
+
+export function renderMirror(rawExport) {
+  const directory = sanitizeExport(rawExport);
+  return {
+    directory,
+    readme: renderReadme(directory),
+    llms: renderLlms(directory),
+    index: `${JSON.stringify(directory, null, 2)}\n`,
+  };
+}
+
+async function fetchDirectory() {
+  if (process.env.DIRECTORY_INPUT) {
+    return JSON.parse(readFileSync(process.env.DIRECTORY_INPUT, "utf8"));
+  }
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 20000);
+  try {
+    const response = await fetch(SOURCE_URL, {
+      headers: { accept: "application/json", "user-agent": "awesome-waqf-mirror" },
+      signal: controller.signal,
+    });
+    if (!response.ok) throw new Error(`directory export returned HTTP ${response.status}`);
+    return await response.json();
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+async function main() {
+  const raw = await fetchDirectory();
+  const generated = renderMirror(raw);
+  writeFileSync(join(ROOT, "README.md"), generated.readme);
+  writeFileSync(join(ROOT, "index.json"), generated.index);
+  writeFileSync(join(ROOT, "llms.txt"), generated.llms);
+  console.log(`Mirrored ${generated.directory.entries.length} approved entries.`);
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((error) => {
+    console.error(error instanceof Error ? error.message : String(error));
+    process.exit(1);
+  });
+}

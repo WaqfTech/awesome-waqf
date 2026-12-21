@@ -1,0 +1,11 @@
+# Awesome Waqf
+
+> A generated mirror of digital works approved in the WaqfTech directory under the Waqf Digital Public License (Waqf-DPL).
+
+- Live directory: https://waqftech.org/directory
+- Submit a project: https://waqftech.org/directory/submit
+- Machine-readable export: https://waqftech.org/directory.json
+
+## Approved entries
+
+No approved works yet.
