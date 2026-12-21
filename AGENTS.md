@@ -17,6 +17,13 @@ published; a human at WaqfTech reviews every submission.
 
 - Do not invent the license level, license evidence URL, project URL, repository
   URL, submitter name, or submitter email.
+- Only the project owner or an authorized maintainer may submit. Never submit a
+  project as a test, on behalf of an unwilling owner, or with placeholder contact
+  details. Do not use a WaqfTech email address as the submitter contact:
+  `@waqftech.org` and `@waqf.dev` are rejected. Use the owner's real email.
+- Never use the production submission endpoint for QA, demos, or fixtures. Use
+  local tests or a staging environment; a live test must not create or publish a
+  real project entry.
 - The project must actually use the Waqf Digital Public License (Waqf-DPL).
   Read the repository's `LICENSE.md` or license page first. If the level is
   absent or ambiguous, stop and ask the owner. Do not guess. A footer or README
@@ -55,8 +62,9 @@ Inspect only the project repository and public pages, not secret files. Gather:
 | `languages` | yes | 1..8 codes from the language list below |
 | `tags` | yes | 1..8 slugs from the tag list below |
 | `story` | no | Optional object: five story fields plus up to 8 features |
-| `submitterName` | yes | 1..100 chars, person submitting |
-| `submitterEmail` | yes | Valid email, 3..254 chars, private |
+| `submitterName` | yes | 1..100 chars, owner or authorized maintainer |
+| `submitterEmail` | yes | Owner's valid email, 3..254 chars, private; not `@waqftech.org` or `@waqf.dev` |
+| `ownershipConfirmed` | yes | Must be `true`; confirm only after the owner explicitly permits submission |
 | `company` | yes | Must be the empty string `""` (honeypot) |
 | `turnstileToken` | yes | From the live form, max 4096 chars |
 
@@ -122,6 +130,14 @@ Before submitting, ask the owner for anything missing or uncertain:
 
 Show the owner the exact values you plan to submit and wait for confirmation.
 
+Do not set `ownershipConfirmed` to `true` until the owner or authorized
+maintainer has explicitly confirmed permission. If the owner is unavailable,
+stop; do not submit a real project with placeholder contact details.
+
+To claim or correct an existing directory entry, use the claim link on its
+detail page or email salam@waqftech.org. A WaqfTech reviewer verifies the
+request and replaces the contact details through the protected admin flow.
+
 ## Step 3: Submit
 
 Preferred path: open the live form in a browser and fill it:
@@ -164,6 +180,7 @@ Idempotency-Key: <8..128 chars from [A-Za-z0-9_-]>
   },
   "submitterName": "Owner Name",
   "submitterEmail": "owner@example.org",
+  "ownershipConfirmed": true,
   "company": "",
   "turnstileToken": "<real token from the live form>"
 }
