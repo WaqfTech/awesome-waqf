@@ -1,5 +1,41 @@
 # Awesome Waqf [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
+<details open>
+<summary><strong>العربية</strong></summary>
+
+## عن القائمة
+
+> قائمة منسّقة للأعمال الرقمية الموقوفة تحت رخصة وقف الرقمية العامة (Waqf-DPL)، مولّدة من دليل وقف تك.
+
+تصفّح الدليل المباشر على [waqftech.org/directory](https://waqftech.org/directory) وقدّم مشروعك عبر [waqftech.org/directory/submit](https://waqftech.org/directory/submit).
+
+هذا المستودع مرآة عامة مولّدة للأعمال المعتمدة. لا تعدّل `README.md` أو `index.json` أو `llms.txt` يدوياً؛ عدّل البيانات من مسار المراجعة في وقف تك.
+
+## المحتويات
+
+- [لا توجد أعمال معتمدة بعد](#لا-توجد-أعمال-معتمدة-بعد)
+
+## الأعمال المعتمدة
+
+### لا توجد أعمال معتمدة بعد
+
+لم تُعتمد أي أعمال بعد. قدّم عملاً مرخّصاً برخصة Waqf-DPL عبر مسار المراجعة في https://waqftech.org/directory/submit.
+
+## المساهمة
+
+قدّم عملاً عبر https://waqftech.org/directory/submit. يُراجع كل طلب بشرياً قبل ظهوره هنا؛ لا تقبل هذه المرآة تعديلات مباشرة على الإدخالات.
+
+## الرخصة
+
+يحتفظ كل عمل مدرج بمستوى Waqf-DPL الموضح بجانبه. يشير رابط إثبات الرخصة في `index.json` إلى ملف الرخصة الخاص بالعمل.
+
+</details>
+
+<details>
+<summary><strong>English</strong></summary>
+
+## About
+
 > A curated list of digital works endowed under the Waqf Digital Public License (Waqf-DPL), generated from the WaqfTech directory.
 
 Browse the live directory at [waqftech.org/directory](https://waqftech.org/directory) and submit a project at [waqftech.org/directory/submit](https://waqftech.org/directory/submit).
@@ -23,3 +59,5 @@ Submit a work through https://waqftech.org/directory/submit. Every submission is
 ## License
 
 Each listed work keeps the Waqf-DPL level shown beside it. The license evidence link in `index.json` points to the work's own license file.
+
+</details>

@@ -14,17 +14,36 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE_URL = process.env.DIRECTORY_URL ?? "https://waqftech.org/directory.json";
 
 const CATEGORY_LABELS = {
-  quran: "Quran & Sciences",
-  hadith: "Hadith",
-  fiqh: "Fiqh",
-  education: "Education",
-  library: "Libraries",
-  audio: "Audio",
-  video: "Video",
-  publishing: "Publishing",
-  tools: "Tools",
-  research: "Research",
-  other: "Other",
+  quran: { ar: "القرآن وعلومه", en: "Quran & Sciences" },
+  hadith: { ar: "الحديث", en: "Hadith" },
+  fiqh: { ar: "الفقه", en: "Fiqh" },
+  education: { ar: "التعليم", en: "Education" },
+  library: { ar: "المكتبات", en: "Libraries" },
+  audio: { ar: "الصوتيات", en: "Audio" },
+  video: { ar: "المرئيات", en: "Video" },
+  publishing: { ar: "النشر", en: "Publishing" },
+  tools: { ar: "الأدوات", en: "Tools" },
+  research: { ar: "البحث", en: "Research" },
+  other: { ar: "أخرى", en: "Other" },
+};
+
+const TAG_LABELS = {
+  quran: { ar: "القرآن", en: "Quran" },
+  tafsir: { ar: "التفسير", en: "Tafsir" },
+  hadith: { ar: "الحديث", en: "Hadith" },
+  fiqh: { ar: "الفقه", en: "Fiqh" },
+  books: { ar: "كتب", en: "Books" },
+  audio: { ar: "صوتيات", en: "Audio" },
+  video: { ar: "مرئيات", en: "Video" },
+  education: { ar: "تعليم", en: "Education" },
+  library: { ar: "مكتبة", en: "Library" },
+  tools: { ar: "أدوات", en: "Tools" },
+  research: { ar: "أبحاث", en: "Research" },
+  publishing: { ar: "نشر", en: "Publishing" },
+  translation: { ar: "ترجمة", en: "Translation" },
+  accessibility: { ar: "إتاحة", en: "Accessibility" },
+  "open-source": { ar: "مفتوح المصدر", en: "Open Source" },
+  data: { ar: "بيانات", en: "Data" },
 };
 
 const CATEGORY_ORDER = Object.keys(CATEGORY_LABELS);
@@ -189,8 +208,104 @@ function slugifyHeading(label) {
   return label
     .toLowerCase()
     .replace(/&/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+    .replace(/[^\p{L}\p{N}\s-]/gu, "")
+    .trim()
+    .replace(/\s+/g, "-");
+}
+
+function renderLanguageSection(directory, grouped, categoriesPresent, lang) {
+  const ar = lang === "ar";
+  const lines = [
+    ar ? "## عن القائمة" : "## About",
+    "",
+    ar
+      ? "> قائمة منسّقة للأعمال الرقمية الموقوفة تحت رخصة وقف الرقمية العامة (Waqf-DPL)، مولّدة من دليل وقف تك."
+      : "> A curated list of digital works endowed under the Waqf Digital Public License (Waqf-DPL), generated from the WaqfTech directory.",
+    "",
+    ar
+      ? "تصفّح الدليل المباشر على [waqftech.org/directory](https://waqftech.org/directory) وقدّم مشروعك عبر [waqftech.org/directory/submit](https://waqftech.org/directory/submit)."
+      : "Browse the live directory at [waqftech.org/directory](https://waqftech.org/directory) and submit a project at [waqftech.org/directory/submit](https://waqftech.org/directory/submit).",
+    "",
+    ar
+      ? "هذا المستودع مرآة عامة مولّدة للأعمال المعتمدة. لا تعدّل `README.md` أو `index.json` أو `llms.txt` يدوياً؛ عدّل البيانات من مسار المراجعة في وقف تك."
+      : "This repository is a generated public mirror of approved entries. Do not edit `README.md`, `index.json`, or `llms.txt` by hand; edit the source data through the WaqfTech review flow instead.",
+    "",
+    ar ? "## المحتويات" : "## Contents",
+    "",
+  ];
+
+  if (categoriesPresent.length === 0) {
+    lines.push(
+      ar
+        ? "- [لا توجد أعمال معتمدة بعد](#لا-توجد-أعمال-معتمدة-بعد)"
+        : "- [No approved works yet](#no-approved-works-yet)",
+    );
+  } else {
+    for (const category of categoriesPresent) {
+      const label = CATEGORY_LABELS[category][lang];
+      lines.push(`- [${escapeInline(label)}](#${slugifyHeading(label)})`);
+    }
+  }
+
+  lines.push("", ar ? "## الأعمال المعتمدة" : "## Entries", "");
+
+  if (categoriesPresent.length === 0) {
+    if (ar) {
+      lines.push(
+        "### لا توجد أعمال معتمدة بعد",
+        "",
+        "لم تُعتمد أي أعمال بعد. قدّم عملاً مرخّصاً برخصة Waqf-DPL عبر مسار المراجعة في https://waqftech.org/directory/submit.",
+        "",
+      );
+    } else {
+      lines.push(
+        "### No approved works yet",
+        "",
+        "No entries have been approved yet. Submit a Waqf-DPL work through the review flow at https://waqftech.org/directory/submit.",
+        "",
+      );
+    }
+  } else {
+    for (const category of categoriesPresent) {
+      const label = CATEGORY_LABELS[category][lang];
+      lines.push(`### ${escapeInline(label)}`, "");
+      for (const entry of grouped.get(category) ?? []) {
+        const name = escapeInline(entry.name);
+        const url = linkTarget(entry.url);
+        const rawDescription = ar
+          ? entry.descriptionAr || entry.descriptionEn
+          : entry.descriptionEn || entry.descriptionAr;
+        const description = sentence(rawDescription);
+        const tags = entry.tags.length > 0
+          ? ` ${ar ? "الوسوم" : "Tags"}: ${entry.tags
+              .map((tag) => `\`${escapeInline((TAG_LABELS[tag] ?? {})[lang] ?? tag)}\``)
+              .join(ar ? "، " : ", ")}.`
+          : "";
+        lines.push(
+          ar
+            ? `- [${name}](${url}) - ${description} الرخصة: \`${escapeInline(entry.licenseLevel)}\`.${tags}`
+            : `- [${name}](${url}) - ${description} License: \`${escapeInline(entry.licenseLevel)}\`.${tags}`,
+        );
+      }
+      lines.push("");
+    }
+  }
+
+  lines.push(
+    ar ? "## المساهمة" : "## Contributing",
+    "",
+    ar
+      ? "قدّم عملاً عبر https://waqftech.org/directory/submit. يُراجع كل طلب بشرياً قبل ظهوره هنا؛ لا تقبل هذه المرآة تعديلات مباشرة على الإدخالات."
+      : "Submit a work through https://waqftech.org/directory/submit. Every submission is reviewed by a person before it appears here; this mirror does not accept direct entry edits.",
+    "",
+    ar ? "## الرخصة" : "## License",
+    "",
+    ar
+      ? "يحتفظ كل عمل مدرج بمستوى Waqf-DPL الموضح بجانبه. يشير رابط إثبات الرخصة في `index.json` إلى ملف الرخصة الخاص بالعمل."
+      : "Each listed work keeps the Waqf-DPL level shown beside it. The license evidence link in `index.json` points to the work's own license file.",
+    "",
+  );
+  return lines;
 }
 
 export function renderReadme(directory) {
@@ -205,61 +320,18 @@ export function renderReadme(directory) {
   const lines = [
     "# Awesome Waqf [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)",
     "",
-    "> A curated list of digital works endowed under the Waqf Digital Public License (Waqf-DPL), generated from the WaqfTech directory.",
+    ...renderLanguageSection(directory, grouped, categoriesPresent, "ar"),
+    "</details>",
     "",
-    "Browse the live directory at [waqftech.org/directory](https://waqftech.org/directory) and submit a project at [waqftech.org/directory/submit](https://waqftech.org/directory/submit).",
+    "<details>",
+    "<summary><strong>English</strong></summary>",
     "",
-    "This repository is a generated public mirror of approved entries. Do not edit `README.md`, `index.json`, or `llms.txt` by hand; edit the source data through the WaqfTech review flow instead.",
-    "",
-    "## Contents",
+    ...renderLanguageSection(directory, grouped, categoriesPresent, "en"),
+    "</details>",
     "",
   ];
-
-  if (categoriesPresent.length === 0) {
-    lines.push("- [No approved works yet](#no-approved-works-yet)");
-  } else {
-    for (const category of categoriesPresent) {
-      const label = CATEGORY_LABELS[category];
-      lines.push(`- [${label}](#${slugifyHeading(label)})`);
-    }
-  }
-
-  lines.push("", "## Entries", "");
-
-  if (categoriesPresent.length === 0) {
-    lines.push(
-      "### No approved works yet",
-      "",
-      "No entries have been approved yet. Submit a Waqf-DPL work through the review flow at https://waqftech.org/directory/submit.",
-      "",
-    );
-  } else {
-    for (const category of categoriesPresent) {
-      const label = CATEGORY_LABELS[category];
-      lines.push(`### ${label}`, "");
-      for (const entry of grouped.get(category) ?? []) {
-        const name = escapeInline(entry.name);
-        const url = linkTarget(entry.url);
-        const description = sentence(entry.descriptionEn || entry.descriptionAr);
-        const tags = entry.tags.length > 0 ? ` Tags: ${entry.tags.map((tag) => `\`${escapeInline(tag)}\``).join(", ")}.` : "";
-        lines.push(
-          `- [${name}](${url}) - ${description} License: \`${escapeInline(entry.licenseLevel)}\`.${tags}`,
-        );
-      }
-      lines.push("");
-    }
-  }
-
-  lines.push(
-    "## Contributing",
-    "",
-    "Submit a work through https://waqftech.org/directory/submit. Every submission is reviewed by a person before it appears here; this mirror does not accept direct entry edits.",
-    "",
-    "## License",
-    "",
-    "Each listed work keeps the Waqf-DPL level shown beside it. The license evidence link in `index.json` points to the work's own license file.",
-    "",
-  );
+  // Arabic is the default open tab; English opens second.
+  lines.splice(2, 0, "<details open>", "<summary><strong>العربية</strong></summary>", "");
   return lines.join("\n");
 }
 
