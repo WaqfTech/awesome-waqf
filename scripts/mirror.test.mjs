@@ -40,9 +40,19 @@ test("sanitizes private fields and produces deterministic outputs", () => {
   assert.deepEqual(a.directory.entries[0].tags, ["quran", "tools"]);
   assert.deepEqual(a.directory.entries[0].languages, ["ar", "en"]);
   assert.ok(a.readme.startsWith("# Awesome Waqf [![Awesome]"));
+  assert.match(a.readme, /## المحتويات/);
   assert.match(a.readme, /## Contents/);
+  assert.ok(
+    a.readme.indexOf("<summary><strong>العربية</strong></summary>") <
+      a.readme.indexOf("<summary><strong>English</strong></summary>"),
+    "Arabic tab comes first",
+  );
+  assert.match(a.readme, /<details open>/);
+  assert.match(a.readme, /أداة للبحث في القرآن/);
   assert.match(a.readme, /\[Quran Tools\]\(https:\/\/example\.org\/quran-tools\) - A Quran search tool\./);
   assert.match(a.readme, /WaqfDPL-Isnad 1\.0/);
+  assert.match(a.readme, /الوسوم: `القرآن`، `أدوات`/);
+  assert.match(a.readme, /Tags: `Quran`, `Tools`/);
   assert.match(a.llms, /\[Quran Tools\]/);
   assert.equal(JSON.parse(a.index).entries[0].id, "entry-1");
 });
