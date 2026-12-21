@@ -61,6 +61,7 @@ const ENTRY_KEYS = [
   "licenseEvidenceUrl",
   "languages",
   "tags",
+  "story",
   "addedAt",
   "approvedAt",
   "updatedAt",
@@ -144,6 +145,36 @@ export function sanitizeExport(input) {
     }
     const tags = raw.tags;
     if (!isStringArray(tags)) fail(`${id}.tags must be a list`);
+    let story = null;
+    if (raw.story !== undefined && raw.story !== null) {
+      if (!isRecord(raw.story)) fail(`${id}.story must be an object`);
+      const storyKeys = [
+        "whyBuilt",
+        "problem",
+        "statusQuo",
+        "engineeringAnswer",
+        "architecture",
+      ];
+      story = {};
+      for (const key of storyKeys) {
+        const value = raw.story[key] ?? "";
+        if (typeof value !== "string" || value.length > 1000) {
+          fail(`${id}.story.${key} is invalid`);
+        }
+        story[key] = value;
+      }
+      if (raw.story.features === undefined) {
+        story.features = [];
+      } else {
+        if (!isStringArray(raw.story.features) || raw.story.features.length > 8) {
+          fail(`${id}.story.features is invalid`);
+        }
+        if (raw.story.features.some((item) => item.length > 240)) {
+          fail(`${id}.story.features entries are too long`);
+        }
+        story.features = raw.story.features;
+      }
+    }
     const clean = {
       id,
       slug,
@@ -157,6 +188,7 @@ export function sanitizeExport(input) {
       licenseEvidenceUrl,
       languages: [...languages].sort(),
       tags: [...new Set(tags)].sort(),
+      story,
       addedAt: requireString(raw, "addedAt"),
       approvedAt: typeof raw.approvedAt === "string" ? raw.approvedAt : null,
       updatedAt: requireString(raw, "updatedAt"),
