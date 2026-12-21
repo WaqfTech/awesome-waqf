@@ -27,6 +27,17 @@
 
 للأدوات الذكية: مرّر [AGENTS.md](https://waqftech.org/directory/AGENTS.md) إلى وكيلك البرمجي لتجهيز الطلب والتحقق من الرخصة قبل الإرسال.
 
+### استخدم وكيلاً برمجياً
+
+انسخ هذا الطلب إلى وكيلك البرمجي بعد استبدال القيم بين القوسين:
+
+```text
+اقرأ https://waqftech.org/directory/AGENTS.md ثم جهّز طلب إدراج مشروعي في دليل وقف تك.
+المستودع العام: <رابط المستودع العام>
+الموقع العام: <رابط المشروع>
+اجمع الحقول المطلوبة، واسألني عن أي معلومة ناقصة (مثل مستوى الرخصة أو بيانات التواصل)، واعرض عليّ الطلب النهائي قبل الإرسال. لا ترسل الطلب ولا تخترع أي بيانات دون موافقتي.
+```
+
 ## الرخصة
 
 يحتفظ كل عمل مدرج بمستوى Waqf-DPL الموضح بجانبه. يشير رابط إثبات الرخصة في `index.json` إلى ملف الرخصة الخاص بالعمل.
@@ -59,6 +70,17 @@ No entries have been approved yet. Submit a Waqf-DPL work through the review flo
 Submit a work through https://waqftech.org/directory/submit. Every submission is reviewed by a person before it appears here; this mirror does not accept direct entry edits.
 
 For AI agents: pass [AGENTS.md](https://waqftech.org/directory/AGENTS.md) to your coding agent to prepare and verify the submission before sending.
+
+### Use an agent
+
+Copy this prompt to your coding agent after replacing the bracketed values:
+
+```text
+Read https://waqftech.org/directory/AGENTS.md and prepare a directory submission for my project.
+Public repository: <public repository URL>
+Public site: <project URL>
+Collect the required fields, ask me for anything missing (such as the exact Waqf-DPL level or contact details), and show me the final payload before submitting. Do not submit or invent facts without my confirmation.
+```
 
 ## License
 
