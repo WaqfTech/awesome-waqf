@@ -18,20 +18,20 @@ published; a human at WaqfTech reviews every submission.
 - Do not invent the license level, license evidence URL, project URL, repository
   URL, submitter name, or submitter email.
 - Only the project owner or an authorized maintainer may submit. Never submit a
-  project as a test, on behalf of an unwilling owner, or with placeholder contact
-  details. Do not use a WaqfTech email address as the submitter contact:
-  `@waqftech.org` and `@waqf.dev` are rejected. Use the owner's real email.
-- Never use the production submission endpoint for QA, demos, or fixtures. Use
-  local tests or a staging environment; a live test must not create or publish a
-  real project entry.
+  third-party project as a test, on behalf of an unwilling owner, or with
+  placeholder contact details. Use the real owner or authorized maintainer email;
+  WaqfTech addresses are valid for WaqfTech-owned projects.
+- WaqfTech-owned projects are eligible for the directory. Use the real WaqfTech
+  owner or maintainer contact and the exact license level from its `LICENSE.md`;
+  also keep the first-party portfolio at https://waqftech.org/projects in sync.
+- Never use the production submission endpoint for third-party QA, demos, or
+  fixtures. Use local tests or staging first; if a live check needs a real
+  project, use a WaqfTech-owned project with its real contact and license
+  evidence.
 - The project must actually use the Waqf Digital Public License (Waqf-DPL).
   Read the repository's `LICENSE.md` or license page first. If the level is
   absent or ambiguous, stop and ask the owner. Do not guess. A footer or README
   saying "Waqf-DPL 1.0" is not the exact level or the evidence URL.
-- This directory is for community projects. WaqfTech's own built, run, and
-  maintained projects belong on https://waqftech.org/projects, not here. If the
-  repository or site says WaqfTech owns or maintains the project, stop and tell
-  the owner instead of submitting it to `/directory`.
 - Never include secrets, private repository URLs, private IPs, localhost, URL
   shorteners, or tracking-redirect links in the submission.
 - Never commit the submitter's email or any submission body to Git.
@@ -63,7 +63,7 @@ Inspect only the project repository and public pages, not secret files. Gather:
 | `tags` | yes | 1..8 slugs from the tag list below |
 | `story` | no | Optional object: five story fields plus up to 8 features |
 | `submitterName` | yes | 1..100 chars, owner or authorized maintainer |
-| `submitterEmail` | yes | Owner's valid email, 3..254 chars, private; not `@waqftech.org` or `@waqf.dev` |
+| `submitterEmail` | yes | Owner's or authorized maintainer's valid email, 3..254 chars, private |
 | `ownershipConfirmed` | yes | Must be `true`; confirm only after the owner explicitly permits submission |
 | `company` | yes | Must be the empty string `""` (honeypot) |
 | `turnstileToken` | yes | From the live form, max 4096 chars |
