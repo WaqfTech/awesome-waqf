@@ -37,9 +37,10 @@ published; a human at WaqfTech reviews every submission.
 - Never commit the submitter's email or any submission body to Git.
 - Submit only public facts. The submitter email is private and is used only for
   review follow-up; it is not published.
-- Do not bypass Cloudflare Turnstile. A Turnstile token must come from the live
-  submission form in a browser session. Never fabricate, replay, or reuse a
-  token.
+- Do not bypass Cloudflare Turnstile on the browser form. A Turnstile token
+  must come from the live form session; never fabricate, replay, or reuse it.
+- For agentic API submission, use the owner email handshake. Never use someone
+  else's email or code, never share an API key, and never put it in a URL.
 - A successful response means `pending review`, not published. Do not add the
   project to the README, the directory, or any public list yourself.
 - If the API returns `409 CONFLICT`, the project URL is already in the
@@ -66,7 +67,7 @@ Inspect only the project repository and public pages, not secret files. Gather:
 | `submitterEmail` | yes | Owner's or authorized maintainer's valid email, 3..254 chars, private |
 | `ownershipConfirmed` | yes | Must be `true`; confirm only after the owner explicitly permits submission |
 | `company` | yes | Must be the empty string `""` (honeypot) |
-| `turnstileToken` | yes | From the live form, max 4096 chars |
+| `turnstileToken` | path | Required for the browser/Turnstile path; omit with a Bearer API key |
 
 Descriptions must be plain text: no HTML tags (`<` or `>`), no control
 characters, no marketing filler.
@@ -140,7 +141,55 @@ request and replaces the contact details through the protected admin flow.
 
 ## Step 3: Submit
 
-Preferred path: open the live form in a browser and fill it:
+### Agent API-key path (preferred for agents)
+
+Ask the owner for their name, verified email, and explicit permission before
+starting the handshake. Prepare the project payload first so the flow is quick.
+
+1. Request an owner verification code (does not create an entry):
+
+```http
+POST https://waqftech.org/api/directory/handshake
+Content-Type: application/json
+
+{ "submitterName": "Owner Name", "submitterEmail": "owner@example.org", "projectName": "Example project" }
+```
+
+Response `201`: `{ "ok": true, "handshakeId": "...", "expiresAt": "...", "requestId": "..." }`.
+A 6-digit code is emailed to the owner and expires in 10 minutes. The owner
+must give the code to the agent. A resend within 60 seconds is rate-limited.
+
+2. Exchange the owner's code for a one-time submission key:
+
+```http
+POST https://waqftech.org/api/directory/handshake/<handshakeId>/exchange
+Content-Type: application/json
+
+{ "code": "123456" }
+```
+
+Response `200` gives `apiKey` (prefix `wdk_`, scope `directory:submit`) and
+`expiresAt` one hour later. The key is stored hashed and can create only one
+pending entry. Never log or reuse it after submission.
+
+3. Submit the pending entry with the key in the Authorization header:
+
+```http
+POST https://waqftech.org/api/directory/submissions
+Authorization: Bearer <apiKey>
+Idempotency-Key: <8..128 chars from [A-Za-z0-9_-]>
+Content-Type: application/json
+```
+
+Use the same JSON payload below, but omit `turnstileToken`. Keep
+`ownershipConfirmed: true`, and make `submitterEmail` exactly match the owner
+email verified by the handshake. A lost response can be retried once with the
+same `Idempotency-Key`; otherwise an expired or used key returns `401` and needs
+a new handshake. A wrong code returns `401`; five wrong tries retire the code.
+
+### Browser or direct Turnstile path
+
+For a human-managed browser submission, open the live form:
 
 - Arabic: https://waqftech.org/directory/submit
 - English: https://waqftech.org/en/directory/submit
@@ -149,8 +198,8 @@ The form uses Turnstile with action `directory`. If you are a browser agent,
 fill every field, show the owner the values, ask the owner to complete the
 Turnstile check and press submit, and stop after the success message appears.
 
-Direct API path (only if a real, unexpired Turnstile token from the same live
-form session is available):
+Direct API without an API key is still possible only if a real, unexpired
+Turnstile token from the same live form session is available:
 
 ```http
 POST https://waqftech.org/api/directory/submissions
@@ -197,6 +246,9 @@ for a retry returns the existing row instead of creating a second one.
 - `409 CONFLICT`: already listed; stop and tell the owner.
 - `422 VALIDATION_FAILED`: correct the fields listed in `error.fields` and ask
   the owner before retrying.
+- `401 UNAUTHORIZED`: the code is invalid, expired, or exhausted, or the API
+  key is invalid, expired, or already used. Request a new handshake after asking
+  the owner again.
 - `403 TURNSTILE_FAILED`: ask the owner to complete the challenge and retry once.
 - `429 RATE_LIMITED`: wait and retry later; do not hammer the endpoint.
 - `503 SERVICE_UNAVAILABLE` or `500 INTERNAL_ERROR`: keep the prepared values
