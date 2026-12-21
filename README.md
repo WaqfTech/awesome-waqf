@@ -25,7 +25,7 @@
 
 قدّم عملاً عبر https://waqftech.org/directory/submit. يُراجع كل طلب بشرياً قبل ظهوره هنا؛ لا تقبل هذه المرآة تعديلات مباشرة على الإدخالات.
 
-للأدوات الذكية: مرّر [AGENTS.md](./AGENTS.md) إلى وكيلك البرمجي لتجهيز الطلب والتحقق من الرخصة قبل الإرسال.
+للأدوات الذكية: مرّر [AGENTS.md](https://waqftech.org/directory/AGENTS.md) إلى وكيلك البرمجي لتجهيز الطلب والتحقق من الرخصة قبل الإرسال.
 
 ## الرخصة
 
@@ -58,7 +58,7 @@ No entries have been approved yet. Submit a Waqf-DPL work through the review flo
 
 Submit a work through https://waqftech.org/directory/submit. Every submission is reviewed by a person before it appears here; this mirror does not accept direct entry edits.
 
-For AI agents: pass [AGENTS.md](./AGENTS.md) to your coding agent to prepare and verify the submission before sending.
+For AI agents: pass [AGENTS.md](https://waqftech.org/directory/AGENTS.md) to your coding agent to prepare and verify the submission before sending.
 
 ## License
 

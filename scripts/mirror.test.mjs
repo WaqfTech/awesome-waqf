@@ -53,7 +53,7 @@ test("sanitizes private fields and produces deterministic outputs", () => {
   assert.match(a.readme, /WaqfDPL-Isnad 1\.0/);
   assert.match(a.readme, /الوسوم: `القرآن`، `أدوات`/);
   assert.match(a.readme, /Tags: `Quran`, `Tools`/);
-  assert.match(a.readme, /\[AGENTS\.md\]\(\.\/AGENTS\.md\)/);
+  assert.match(a.readme, /\[AGENTS\.md\]\(https:\/\/waqftech\.org\/directory\/AGENTS\.md\)/);
   assert.match(a.llms, /\[Quran Tools\]/);
   assert.equal(JSON.parse(a.index).entries[0].id, "entry-1");
 });
