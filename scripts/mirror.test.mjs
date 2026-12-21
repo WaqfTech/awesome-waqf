@@ -102,6 +102,15 @@ test("rejects non-v1 exports, duplicates, and private-only shapes", () => {
       sanitizeExport({
         schemaVersion: 1,
         generatedAt: null,
+        entries: [{ ...entry, repoUrl: null }],
+      }),
+    /repoUrl/,
+  );
+  assert.throws(
+    () =>
+      sanitizeExport({
+        schemaVersion: 1,
+        generatedAt: null,
         entries: [{ ...entry, tags: "quran" }],
       }),
     /tags/,
