@@ -105,7 +105,7 @@ export function sanitizeExport(input) {
     const url = validateUrl(raw.url, "url", id);
     if (byUrl.has(url.replace(/\/$/, ""))) fail(`duplicate url ${url}`);
     byUrl.add(url.replace(/\/$/, ""));
-    const repoUrl = validateUrl(raw.repoUrl ?? null, "repoUrl", id, true);
+    const repoUrl = validateUrl(raw.repoUrl, "repoUrl", id);
     const licenseEvidenceUrl = validateUrl(
       raw.licenseEvidenceUrl,
       "licenseEvidenceUrl",
