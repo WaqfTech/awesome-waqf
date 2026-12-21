@@ -1,0 +1,14 @@
+{
+  "name": "awesome-waqf",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Generated public mirror of approved works in the WaqfTech digital waqf directory.",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test scripts/mirror.test.mjs",
+    "mirror": "node scripts/mirror.mjs"
+  }
+}
