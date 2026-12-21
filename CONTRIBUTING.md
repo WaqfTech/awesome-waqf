@@ -6,11 +6,18 @@
 To add or change a work:
 
 1. Visit https://waqftech.org/directory/submit.
-2. Submit the project's public URL, Waqf-DPL license level, and license
-   evidence link, plus at least one controlled tag and language.
-3. A WaqfTech reviewer checks the submission and its license evidence.
+2. Submit the project's public URL, Waqf-DPL license level, license evidence
+   link, and the owner's contact details, then confirm that you are the owner
+   or an authorized maintainer. WaqfTech email addresses are not accepted as
+   community submitter contacts.
+3. A WaqfTech reviewer checks the submission, ownership confirmation, and its
+   license evidence.
 4. Approved entries appear in the mirror on the next scheduled or dispatched
    sync.
+
+To claim ownership or correct contact details on an existing entry, use the
+claim link on the entry's detail page or email salam@waqftech.org. Reviewers
+replace the contact through the protected admin flow and record an audit event.
 
 The mirror script at `scripts/mirror.mjs` validates the export, strips any
 non-public fields, and regenerates the three generated files. Run
