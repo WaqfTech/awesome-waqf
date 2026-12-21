@@ -27,7 +27,7 @@ jobs:
       - name: Refresh from approved directory export
         run: node scripts/mirror.mjs
         env:
-          DIRECTORY_URL: https://waqftech.org/directory.json
+          DIRECTORY_URL: https://waqftech-directory-export.waqf.workers.dev/directory.json
       - name: Commit changed mirror files
         run: |
           if git diff --quiet -- README.md index.json llms.txt; then
