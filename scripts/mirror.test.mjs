@@ -56,6 +56,7 @@ test("sanitizes private fields and produces deterministic outputs", () => {
   assert.match(a.readme, /\[AGENTS\.md\]\(https:\/\/waqftech\.org\/directory\/AGENTS\.md\)/);
   assert.match(a.readme, /Read https:\/\/waqftech\.org\/directory\/AGENTS\.md/);
   assert.match(a.readme, /اقرأ https:\/\/waqftech\.org\/directory\/AGENTS\.md/);
+  assert.match(a.readme, /https:\/\/waqftech\.org\/license\/AGENTS\.md/);
   assert.match(a.readme, /<public repository URL>/);
   assert.match(a.readme, /<رابط المستودع العام>/);
   assert.match(a.llms, /\[Quran Tools\]/);
