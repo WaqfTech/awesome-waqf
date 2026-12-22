@@ -25,14 +25,14 @@
 
 قدّم عملاً عبر https://waqftech.org/directory/submit. يُراجع كل طلب بشرياً قبل ظهوره هنا؛ لا تقبل هذه المرآة تعديلات مباشرة على الإدخالات.
 
-للأدوات الذكية: مرّر [AGENTS.md](https://waqftech.org/directory/AGENTS.md) و[دليل الترخيص](https://waqftech.org/license/AGENTS.md) إلى وكيلك البرمجي للتحقق من الرخصة ومخطط [WAQF-DPL.jsonc](https://waqftech.org/schemas/waqf-dpl-1.0.json) وتجهيز الطلب قبل الإرسال.
+للأدوات الذكية: مرّر [دليل الوكيل الكامل](https://waqftech.org/license/AGENTS.md) ومخطط [WAQF-DPL.jsonc](https://waqftech.org/schemas/waqf-dpl-1.0.json) إلى وكيلك البرمجي للتحقق من الرخصة وإنشاء المانيفست وتجهيز الطلب قبل الإرسال.
 
 ### استخدم وكيلاً برمجياً
 
 انسخ هذا الطلب إلى وكيلك البرمجي بعد استبدال القيم بين القوسين:
 
 ```text
-اقرأ https://waqftech.org/directory/AGENTS.md وhttps://waqftech.org/license/AGENTS.md.
+اقرأ https://waqftech.org/license/AGENTS.md واتبع دورة Waqf-DPL الكاملة.
 تحقق أولاً من WAQF-DPL.jsonc إن وُجد وطابقه مع LICENSE.md وفق المخطط https://waqftech.org/schemas/waqf-dpl-1.0.json. إن لم يكن المشروع مرخّصاً برخصة Waqf-DPL، فحدّد الرخصة الحالية أو غيابها، واسألني أسئلة اختيار الرخصة، واقترح مستوى Waqf-DPL المناسب وساعدني في تطبيقه وإنشاء WAQF-DPL.jsonc بعد موافقتي.
 ثم جهّز طلب إدراج مشروعي في دليل وقف تك.
 المستودع العام: <رابط المستودع العام>
@@ -71,14 +71,14 @@ No entries have been approved yet. Submit a Waqf-DPL work through the review flo
 
 Submit a work through https://waqftech.org/directory/submit. Every submission is reviewed by a person before it appears here; this mirror does not accept direct entry edits.
 
-For AI agents: pass [AGENTS.md](https://waqftech.org/directory/AGENTS.md), the [license guide](https://waqftech.org/license/AGENTS.md), and the [WAQF-DPL.jsonc schema](https://waqftech.org/schemas/waqf-dpl-1.0.json) to your coding agent to verify the license and prepare the submission before sending.
+For AI agents: pass the [full agent guide](https://waqftech.org/license/AGENTS.md) and the [WAQF-DPL.jsonc schema](https://waqftech.org/schemas/waqf-dpl-1.0.json) to your coding agent to verify the license, create the manifest, and prepare the submission before sending.
 
 ### Use an agent
 
 Copy this prompt to your coding agent after replacing the bracketed values:
 
 ```text
-Read https://waqftech.org/directory/AGENTS.md and https://waqftech.org/license/AGENTS.md.
+Read https://waqftech.org/license/AGENTS.md and follow the full Waqf-DPL cycle.
 First check WAQF-DPL.jsonc if present and verify it against LICENSE.md using https://waqftech.org/schemas/waqf-dpl-1.0.json. If the project is not licensed under Waqf-DPL, identify its current license or unlicensed status, ask me the license-selection questions, recommend the right Waqf-DPL level, and help me apply it and create WAQF-DPL.jsonc after my approval.
 Then prepare a directory submission for my project.
 Public repository: <public repository URL>

@@ -27,9 +27,11 @@ The mirror script at `scripts/mirror.mjs` validates the export, strips any
 non-public fields, and regenerates the three generated files. Run
 `node --test scripts/mirror.test.mjs` after touching that script.
 
-If you are an AI agent helping a project owner submit an app, read and follow
-`AGENTS.md` at the repository root. It covers license verification, required
-fields, Turnstile-safe submission, and the review states.
+If you are an AI agent helping a project owner license or submit a work, read
+and follow `AGENTS.md` at the repository root. It points to the single canonical
+guide at https://waqftech.org/license/AGENTS.md, which covers license
+verification, `WAQF-DPL.jsonc`, required fields, Turnstile-safe submission, and
+the review states.
 
 To remove or archive a listed work, contact salam@waqftech.org or use the admin
 review flow at waqftech.org; archived entries disappear from both the directory
