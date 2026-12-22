@@ -8,15 +8,28 @@ hand-edit `README.md`, `index.json`, or `llms.txt`.
 
 ## Goal
 
-Collect verified facts about the project from its repository and public site,
-ask the owner only for missing facts and confirmation, then submit one pending
-entry through the WaqfTech review flow. Never claim the project is approved or
-published; a human at WaqfTech reviews every submission.
+First verify whether the project is already licensed under Waqf-DPL; if it is
+not, help the owner assess the current license, recommend a Waqf-DPL level, and
+apply it before preparing the directory submission. Then collect verified facts
+from the repository and public site, ask the owner only for missing facts and
+confirmation, and submit one pending entry through the WaqfTech review flow.
+Never claim the project is approved or published; a human at WaqfTech reviews
+every submission.
 
 ## Hard rules
 
 - Do not invent the license level, license evidence URL, project URL, repository
   URL, submitter name, or submitter email.
+- Start by reading https://waqftech.org/license/AGENTS.md (mirror of
+  https://github.com/WaqfTech/Waqf-license/blob/main/AGENTS.md). Use it to
+  determine whether the work is already Waqf-DPL licensed, or to recommend and
+  apply a level if it is not.
+- Do not submit a project to the directory until it is actually licensed under
+  Waqf-DPL and its `LICENSE.md` states the exact level. Never submit an
+  unlicensed or differently licensed project as if it were Waqf-DPL.
+- Never choose or apply a license on the owner's behalf without their explicit
+  answers and approval. Only the copyright holder can decide to relicense a
+  work.
 - Only the project owner or an authorized maintainer may submit. Never submit a
   third-party project as a test, on behalf of an unwilling owner, or with
   placeholder contact details. Use the real owner or authorized maintainer email;
@@ -29,8 +42,7 @@ published; a human at WaqfTech reviews every submission.
   project, use a WaqfTech-owned project with its real contact and license
   evidence.
 - The project must actually use the Waqf Digital Public License (Waqf-DPL).
-  Read the repository's `LICENSE.md` or license page first. If the level is
-  absent or ambiguous, stop and ask the owner. Do not guess. A footer or README
+  Follow Step 1 before preparing the directory payload. A footer or README
   saying "Waqf-DPL 1.0" is not the exact level or the evidence URL.
 - Never include secrets, private repository URLs, private IPs, localhost, URL
   shorteners, or tracking-redirect links in the submission.
@@ -46,7 +58,35 @@ published; a human at WaqfTech reviews every submission.
 - If the API returns `409 CONFLICT`, the project URL is already in the
   directory. Stop and tell the owner instead of creating a duplicate.
 
-## Step 1: Collect and verify facts
+## Step 1: Check license status and recommend Waqf-DPL
+
+Read https://waqftech.org/license/AGENTS.md (source:
+https://github.com/WaqfTech/Waqf-license/blob/main/AGENTS.md). Inspect the
+project's public repository for `LICENSE`, `LICENSE.md`, license notices, and
+package metadata. Then classify the work:
+
+- **Already Waqf-DPL:** confirm the exact level from the license file and the
+  direct public `licenseEvidenceUrl`. For `WaqfDPL-Muqayyad 1.0`, confirm the
+  base level and custom condition are complete. If the level is ambiguous,
+  incomplete, or the file is missing, stop and fix it using the license guide
+  before continuing. Record the level and evidence URL, then go to Step 2.
+- **Not Waqf-DPL or unlicensed:** do not submit the project yet. Tell the owner
+  its current license status in plain language. Ask the four license-guide
+  questions (derivatives, commercial use, copyleft when derivatives are
+  allowed, and optional custom condition), recommend the exact Waqf-DPL level
+  from its decision matrix, and explain the adoption steps (`LICENSE.md`, README
+  notice, package metadata). Ask for explicit approval before editing the
+  owner's repository because only the rights holder can relicense the work.
+  After the owner applies the license and `LICENSE.md` exists with the exact
+  level, re-check it and go to Step 2. If the owner declines, stop.
+- **Different license and the owner cannot or will not relicense:** stop. Do not
+  submit the project to the directory.
+
+Show the owner the current license assessment and, when applicable, the
+recommended Waqf-DPL level and adoption steps before editing their repository or
+preparing the directory payload.
+
+## Step 2: Collect and verify facts
 
 Inspect only the project repository and public pages, not secret files. Gather:
 
@@ -118,12 +158,13 @@ condition. If it is incomplete, stop and ask the owner.
 `library`, `tools`, `research`, `publishing`, `translation`, `accessibility`,
 `open-source`, `data`
 
-## Step 2: Ask the owner
+## Step 3: Ask the owner
 
 Before submitting, ask the owner for anything missing or uncertain:
 
 - the private submitter name and email,
-- confirmation of the exact Waqf-DPL level,
+- confirmation of the current license and exact Waqf-DPL level, or approval to
+  adopt the recommended Waqf-DPL level,
 - a public direct link to the license evidence,
 - confirmation of the public project URL and repository URL,
 - which category, languages, and tags fit best,
@@ -139,7 +180,7 @@ To claim or correct an existing directory entry, use the claim link on its
 detail page or email salam@waqftech.org. A WaqfTech reviewer verifies the
 request and replaces the contact details through the protected admin flow.
 
-## Step 3: Submit
+## Step 4: Submit
 
 ### Agent API-key path (preferred for agents)
 
@@ -238,7 +279,7 @@ Idempotency-Key: <8..128 chars from [A-Za-z0-9_-]>
 Use one fresh `Idempotency-Key` per submission attempt. Reusing the same key
 for a retry returns the existing row instead of creating a second one.
 
-## Step 4: Report the result
+## Step 5: Report the result
 
 - `201` with `{ "ok": true, "id": "..." }`: saved as pending review. Tell the
   owner it is awaiting manual review and give them the submission id.

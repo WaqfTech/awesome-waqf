@@ -5,14 +5,17 @@
 
 To add or change a work:
 
-1. Visit https://waqftech.org/directory/submit.
-2. Submit the project's public URL, Waqf-DPL license level, license evidence
+1. Make sure the work is licensed under Waqf-DPL and that `LICENSE.md` states
+   the exact level. If it is not yet licensed, use the license selector and
+   https://waqftech.org/license/AGENTS.md first.
+2. Visit https://waqftech.org/directory/submit.
+3. Submit the project's public URL, Waqf-DPL license level, license evidence
    link, and the owner's or authorized maintainer's contact details, then
    confirm that you are the owner or an authorized maintainer. WaqfTech-owned
    projects are eligible too and may use a WaqfTech contact.
-3. A WaqfTech reviewer checks the submission, ownership confirmation, and its
+4. A WaqfTech reviewer checks the submission, ownership confirmation, and its
    license evidence.
-4. Approved entries appear in the mirror on the next scheduled or dispatched
+5. Approved entries appear in the mirror on the next scheduled or dispatched
    sync.
 
 To claim ownership or correct contact details on an existing entry, use the
