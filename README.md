@@ -13,13 +13,15 @@
 
 ## المحتويات
 
-- [لا توجد أعمال معتمدة بعد](#لا-توجد-أعمال-معتمدة-بعد)
+- [الأدوات](#الأدوات)
 
 ## الأعمال المعتمدة
 
-### لا توجد أعمال معتمدة بعد
+### الأدوات
 
-لم تُعتمد أي أعمال بعد. قدّم عملاً مرخّصاً برخصة Waqf-DPL عبر مسار المراجعة في https://waqftech.org/directory/submit.
+- [Adhan Earth](https://athan.waqf.app) - مرصد كوكبي تفاعلي ثلاثي الأبعاد لمتابعة حركة مواقيت الصلاة حول الأرض لحظياً مع إضاءة شمسية فلكية وتتبع استمرارية الأذان عالمياً. الرخصة: `WaqfDPL-Khayri-Mulzim 1.0`. الوسوم: `مفتوح المصدر`، `أدوات`.
+- [Halal Random Strings](https://github.com/WaqfTech/halal-random-strings) - مولّد معرفات عشوائية بلغة Go يعتمد على قوائم مراجَعة من الكلمات العامة والأسماء والمصطلحات الإسلامية المنسوخة بالأحرف اللاتينية، مع سياسة خلط تمنع دمج الأسماء المقدسة أو الدينية مع الحيوانات أو الطعام، وأداة تصدير SQL متحقَّق منها لقاعدة بيانات Cloudflare D1. الرخصة: `WaqfDPL-Khayri-Mulzim 1.0`. الوسوم: `بيانات`، `مفتوح المصدر`، `أدوات`.
+- [Islamic Sources (@IslamicSources) - Waqf MCP Gateway](https://mcp.waqf.dev) - بوابة سحابية موحدة تجمع مصادر المعرفة الإسلامية المعتمدة (القرآن، الحديث، التفسير، التراث) عبر بروتوكول MCP وتنقلها كما هي بحرفيتها لمساعدات الذكاء الاصطناعي. الرخصة: `WaqfDPL-Khayri-Mulzim 1.0`. الوسوم: `الحديث`، `مكتبة`، `مفتوح المصدر`، `القرآن`، `أبحاث`، `التفسير`، `أدوات`.
 
 ## المساهمة
 
@@ -33,6 +35,7 @@
 
 ```text
 اقرأ https://waqftech.org/license/AGENTS.md واتبع دورة Waqf-DPL الكاملة.
+إن كان بيئتك تدعم أداة أسئلة تفاعلية فاستخدمها لطرح أسئلة الرخصة والتأكيدات، وإلا فاسألني في المحادثة.
 تحقق أولاً من WAQF-DPL.jsonc إن وُجد وطابقه مع LICENSE.md وفق المخطط https://waqftech.org/schemas/waqf-dpl-1.0.json. إن لم يكن المشروع مرخّصاً برخصة Waqf-DPL، فحدّد الرخصة الحالية أو غيابها، واسألني أسئلة اختيار الرخصة، واقترح مستوى Waqf-DPL المناسب وساعدني في تطبيقه وإنشاء WAQF-DPL.jsonc بعد موافقتي.
 ثم جهّز طلب إدراج مشروعي في دليل وقف تك.
 المستودع العام: <رابط المستودع العام>
@@ -59,13 +62,15 @@ This repository is a generated public mirror of approved entries. Do not edit `R
 
 ## Contents
 
-- [No approved works yet](#no-approved-works-yet)
+- [Tools](#tools)
 
 ## Entries
 
-### No approved works yet
+### Tools
 
-No entries have been approved yet. Submit a Waqf-DPL work through the review flow at https://waqftech.org/directory/submit.
+- [Adhan Earth](https://athan.waqf.app) - An interactive 3D planetary observatory visualizing real-time prayer fronts around the Earth with astronomical solar illumination and global adhan tracking. License: `WaqfDPL-Khayri-Mulzim 1.0`. Tags: `Open Source`, `Tools`.
+- [Halal Random Strings](https://github.com/WaqfTech/halal-random-strings) - A Go random identifier generator built on reviewed general, personal-name, and transliterated Islamic word lists, with category mixing rules that keep protected religious terms separate from animals and food, plus validated SQL export tooling for Cloudflare D1. License: `WaqfDPL-Khayri-Mulzim 1.0`. Tags: `Data`, `Open Source`, `Tools`.
+- [Islamic Sources (@IslamicSources) - Waqf MCP Gateway](https://mcp.waqf.dev) - Unified edge MCP gateway aggregating authentic Islamic knowledge sources (Quran, Hadith, Tafsir, Turath) verbatim for AI assistants. License: `WaqfDPL-Khayri-Mulzim 1.0`. Tags: `Hadith`, `Library`, `Open Source`, `Quran`, `Research`, `Tafsir`, `Tools`.
 
 ## Contributing
 
@@ -79,6 +84,7 @@ Copy this prompt to your coding agent after replacing the bracketed values:
 
 ```text
 Read https://waqftech.org/license/AGENTS.md and follow the full Waqf-DPL cycle.
+If your environment supports an interactive question tool, use it for the license questions and confirmations; otherwise ask me in chat.
 First check WAQF-DPL.jsonc if present and verify it against LICENSE.md using https://waqftech.org/schemas/waqf-dpl-1.0.json. If the project is not licensed under Waqf-DPL, identify its current license or unlicensed status, ask me the license-selection questions, recommend the right Waqf-DPL level, and help me apply it and create WAQF-DPL.jsonc after my approval.
 Then prepare a directory submission for my project.
 Public repository: <public repository URL>
