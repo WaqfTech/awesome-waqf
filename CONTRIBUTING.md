@@ -5,8 +5,9 @@
 
 To add or change a work:
 
-1. Make sure the work is licensed under Waqf-DPL and that `LICENSE.md` states
-   the exact level. If it is not yet licensed, use the license selector and
+1. Make sure the work is licensed under Waqf-DPL, that `LICENSE.md` states the
+   exact level, and that `WAQF-DPL.jsonc` declares the matching level and work
+   links. If it is not yet licensed, use the license selector and
    https://waqftech.org/license/AGENTS.md first.
 2. Visit https://waqftech.org/directory/submit.
 3. Submit the project's public URL, Waqf-DPL license level, license evidence

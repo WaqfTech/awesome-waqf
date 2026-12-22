@@ -8,10 +8,11 @@ hand-edit `README.md`, `index.json`, or `llms.txt`.
 
 ## Goal
 
-First verify whether the project is already licensed under Waqf-DPL; if it is
-not, help the owner assess the current license, recommend a Waqf-DPL level, and
-apply it before preparing the directory submission. Then collect verified facts
-from the repository and public site, ask the owner only for missing facts and
+First verify whether the project is already licensed under Waqf-DPL and whether
+its `WAQF-DPL.jsonc` manifest matches `LICENSE.md`; if it is not licensed, help
+the owner assess the current license, recommend a Waqf-DPL level, and apply it
+before preparing the directory submission. Then collect verified facts from the
+repository and public site, ask the owner only for missing facts and
 confirmation, and submit one pending entry through the WaqfTech review flow.
 Never claim the project is approved or published; a human at WaqfTech reviews
 every submission.
@@ -27,6 +28,16 @@ every submission.
 - Do not submit a project to the directory until it is actually licensed under
   Waqf-DPL and its `LICENSE.md` states the exact level. Never submit an
   unlicensed or differently licensed project as if it were Waqf-DPL.
+- `WAQF-DPL.jsonc` is a declared manifest, not proof. Read it from the project
+  repository root, validate it against
+  https://waqftech.org/schemas/waqf-dpl-1.0.json, and require its level,
+  Muqayyad base level and condition, license file, and evidence URL to match
+  `LICENSE.md` and the live public repository. Never submit a manifest that
+  conflicts with `LICENSE.md` or invent its fields.
+- Only the project owner or an authorized maintainer may add or change
+  `WAQF-DPL.jsonc`. Ask for explicit approval before writing it into their
+  repository. It is public: never include submitter email, secrets, or private
+  information in it.
 - Never choose or apply a license on the owner's behalf without their explicit
   answers and approval. Only the copyright holder can decide to relicense a
   work.
@@ -62,44 +73,111 @@ every submission.
 
 Read https://waqftech.org/license/AGENTS.md (source:
 https://github.com/WaqfTech/Waqf-license/blob/main/AGENTS.md). Inspect the
-project's public repository for `LICENSE`, `LICENSE.md`, license notices, and
-package metadata. Then classify the work:
+project's public repository for `LICENSE`, `LICENSE.md`, `WAQF-DPL.jsonc`,
+license notices, and package metadata. Then classify the work:
 
-- **Already Waqf-DPL:** confirm the exact level from the license file and the
-  direct public `licenseEvidenceUrl`. For `WaqfDPL-Muqayyad 1.0`, confirm the
-  base level and custom condition are complete. If the level is ambiguous,
-  incomplete, or the file is missing, stop and fix it using the license guide
-  before continuing. Record the level and evidence URL, then go to Step 2.
+- **Already Waqf-DPL:** confirm the exact level from `LICENSE.md` and the
+  direct public `licenseEvidenceUrl`. If `WAQF-DPL.jsonc` exists, parse it
+  (JSONC comments are allowed), validate it against
+  https://waqftech.org/schemas/waqf-dpl-1.0.json, and confirm its `licenseLevel`,
+  Muqayyad `baseLevel` and `customCondition`, `licenseFile`, and
+  `licenseEvidenceUrl` match `LICENSE.md` and the live repository; confirm
+  `work.repo`, `work.site`, and `work.name` match the public repository and
+  project. For `WaqfDPL-Muqayyad 1.0`, confirm the base level and custom
+  condition are complete and the license text has no bracketed placeholders. If
+  the manifest is missing, offer to create it from the verified facts using the
+  section below, show it to the owner, and get approval before writing it. If
+  the manifest is invalid or conflicts with `LICENSE.md`, stop and fix it
+  before continuing. Record the level, evidence URL, and manifest fields, then
+  go to Step 2.
 - **Not Waqf-DPL or unlicensed:** do not submit the project yet. Tell the owner
   its current license status in plain language. Ask the four license-guide
   questions (derivatives, commercial use, copyleft when derivatives are
   allowed, and optional custom condition), recommend the exact Waqf-DPL level
-  from its decision matrix, and explain the adoption steps (`LICENSE.md`, README
-  notice, package metadata). Ask for explicit approval before editing the
-  owner's repository because only the rights holder can relicense the work.
-  After the owner applies the license and `LICENSE.md` exists with the exact
-  level, re-check it and go to Step 2. If the owner declines, stop.
+  from its decision matrix, and explain the adoption steps (`LICENSE.md`,
+  `WAQF-DPL.jsonc`, README notice, package metadata). Ask for explicit approval
+  before editing the owner's repository because only the rights holder can
+  relicense the work. After the owner applies the license and both
+  `LICENSE.md` and `WAQF-DPL.jsonc` exist with the exact matching level,
+  re-check them and go to Step 2. If the owner declines, stop.
 - **Different license and the owner cannot or will not relicense:** stop. Do not
   submit the project to the directory.
 
 Show the owner the current license assessment and, when applicable, the
-recommended Waqf-DPL level and adoption steps before editing their repository or
-preparing the directory payload.
+recommended Waqf-DPL level, manifest, and adoption steps before editing their
+repository or preparing the directory payload.
+
+## WAQF-DPL.jsonc manifest
+
+`WAQF-DPL.jsonc` lives at the project repository root next to `LICENSE.md`. It
+is the machine-readable declaration of the work's Waqf-DPL license and public
+links. Schema:
+https://waqftech.org/schemas/waqf-dpl-1.0.json. JSONC comments are allowed.
+
+Use exactly these fields:
+
+| Field | Rule |
+| --- | --- |
+| `$schema` | Must be `https://waqftech.org/schemas/waqf-dpl-1.0.json` |
+| `schemaVersion` | Must be `1` |
+| `licenseLevel` | Exact level identifier from `LICENSE.md` |
+| `baseLevel` | Only for `WaqfDPL-Muqayyad 1.0`: one of the six standard levels |
+| `customCondition` | Only for `WaqfDPL-Muqayyad 1.0`: concrete condition, no brackets |
+| `licensor` | Rights holder (the Waqif), 1..200 chars, no surrounding spaces |
+| `effectiveDate` | Valid `YYYY-MM-DD` date |
+| `licenseFile` | Relative path such as `LICENSE.md`; no parent segments |
+| `licenseUrl` | Must be `https://waqftech.org/license/1.0` |
+| `licenseEvidenceUrl` | Direct public link proving the level |
+| `work.name` | 1..120 chars, matches the project |
+| `work.repo` | Public repository URL |
+| `work.site` | Public project URL |
+
+Omit `baseLevel` and `customCondition` for every level except Muqayyad. Do not
+add other fields. Standard-level example:
+
+```jsonc
+{
+  "$schema": "https://waqftech.org/schemas/waqf-dpl-1.0.json",
+  "schemaVersion": 1,
+  "licenseLevel": "WaqfDPL-Mulzim 1.0",
+  "licensor": "Example Foundation",
+  "effectiveDate": "2026-12-22",
+  "licenseFile": "LICENSE.md",
+  "licenseUrl": "https://waqftech.org/license/1.0",
+  "licenseEvidenceUrl": "https://github.com/example/project/blob/main/LICENSE.md",
+  "work": {
+    "name": "Example Project",
+    "repo": "https://github.com/example/project",
+    "site": "https://example.org"
+  }
+}
+```
+
+When the work is already listed and its license or public links change, read
+`WAQF-DPL.jsonc` first, then verify it against `LICENSE.md` and the live
+repository. Do not create a duplicate submission; `409 CONFLICT` means the
+project is already listed. Tell the owner to request the update through
+salam@waqftech.org or the existing entry's review contact, stating exactly what
+changed. Description, category, languages, tags, and story still come from the
+repository, public site, and owner, not from the manifest.
 
 ## Step 2: Collect and verify facts
 
-Inspect only the project repository and public pages, not secret files. Gather:
+Inspect only the project repository and public pages, not secret files. Use
+`WAQF-DPL.jsonc` for the work name, repository, project site, license level,
+and license evidence, then verify those values against the live repository.
+Gather:
 
 | Field | Required | Rule |
 | --- | --- | --- |
-| `name` | yes | 1..120 characters, the public project name |
-| `url` | yes | Public HTTP(S) project URL, max 500 chars |
-| `repoUrl` | yes | Public repository URL, max 500 chars |
+| `name` | yes | 1..120 characters, the public project name; prefer `work.name` from `WAQF-DPL.jsonc` and confirm it matches the repo/site |
+| `url` | yes | Public HTTP(S) project URL, max 500 chars; prefer `work.site` from `WAQF-DPL.jsonc` |
+| `repoUrl` | yes | Public repository URL, max 500 chars; prefer `work.repo` from `WAQF-DPL.jsonc` |
 | `descriptionAr` | yes | Arabic description, 1..600 chars, plain text |
 | `descriptionEn` | no | English description, max 600 chars, plain text |
 | `category` | yes | One slug from the category list below |
-| `licenseLevel` | yes | Exact Waqf-DPL level from `LICENSE.md` |
-| `licenseEvidenceUrl` | yes | Direct public link proving that level |
+| `licenseLevel` | yes | Exact Waqf-DPL level from `WAQF-DPL.jsonc` and `LICENSE.md` |
+| `licenseEvidenceUrl` | yes | Direct public link proving that level; use `licenseEvidenceUrl` from `WAQF-DPL.jsonc` when present and verify it resolves |
 | `languages` | yes | 1..8 codes from the language list below |
 | `tags` | yes | 1..8 slugs from the tag list below |
 | `story` | no | Optional object: five story fields plus up to 8 features |
