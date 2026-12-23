@@ -8,4 +8,7 @@
 
 ## Approved entries
 
-No approved works yet.
+- [Dhad-contribution-data](https://github.com/jadmadi/dhad-data) - نسخة احتياطية من النتائج المقبولة التي ساهم بها @jadmadi في مشروع ضاد (Dhad) لتنقيح النصوص العربية وتراثها. تضم النتائج المقبولة في الإعراب والتفسير والقراءات والتجويد والوجوه والنظائر وكتب اللغة، وتُحدَّث من واجهة التصدير في ضاد. المشروع ليس تابعاً رسمياً لضاد، والمصدر الرسمي هو dhadproject.org. (License: WaqfDPL-Khayri-Mulzim 1.0; tags: quran)
+- [Adhan Earth](https://athan.waqf.app) - An interactive 3D planetary observatory visualizing real-time prayer fronts around the Earth with astronomical solar illumination and global adhan tracking. (License: WaqfDPL-Khayri-Mulzim 1.0; tags: open-source, tools)
+- [Halal Random Strings](https://github.com/WaqfTech/halal-random-strings) - A Go random identifier generator built on reviewed general, personal-name, and transliterated Islamic word lists, with category mixing rules that keep protected religious terms separate from animals and food, plus validated SQL export tooling for Cloudflare D1. (License: WaqfDPL-Khayri-Mulzim 1.0; tags: data, open-source, tools)
+- [Islamic Sources (@IslamicSources) - Waqf MCP Gateway](https://mcp.waqf.dev) - Unified edge MCP gateway aggregating authentic Islamic knowledge sources (Quran, Hadith, Tafsir, Turath) verbatim for AI assistants. (License: WaqfDPL-Khayri-Mulzim 1.0; tags: hadith, library, open-source, quran, research, tafsir, tools)

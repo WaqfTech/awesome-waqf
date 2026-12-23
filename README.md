@@ -13,9 +13,14 @@
 
 ## المحتويات
 
+- [القرآن وعلومه](#القرآن-وعلومه)
 - [الأدوات](#الأدوات)
 
 ## الأعمال المعتمدة
+
+### القرآن وعلومه
+
+- [Dhad-contribution-data](https://github.com/jadmadi/dhad-data) - نسخة احتياطية من النتائج المقبولة التي ساهم بها @jadmadi في مشروع ضاد (Dhad) لتنقيح النصوص العربية وتراثها. تضم النتائج المقبولة في الإعراب والتفسير والقراءات والتجويد والوجوه والنظائر وكتب اللغة، وتُحدَّث من واجهة التصدير في ضاد. المشروع ليس تابعاً رسمياً لضاد، والمصدر الرسمي هو dhadproject.org. الرخصة: `WaqfDPL-Khayri-Mulzim 1.0`. الوسوم: `القرآن`.
 
 ### الأدوات
 
@@ -62,9 +67,14 @@ This repository is a generated public mirror of approved entries. Do not edit `R
 
 ## Contents
 
+- [Quran & Sciences](#quran-sciences)
 - [Tools](#tools)
 
 ## Entries
+
+### Quran & Sciences
+
+- [Dhad-contribution-data](https://github.com/jadmadi/dhad-data) - نسخة احتياطية من النتائج المقبولة التي ساهم بها @jadmadi في مشروع ضاد (Dhad) لتنقيح النصوص العربية وتراثها. تضم النتائج المقبولة في الإعراب والتفسير والقراءات والتجويد والوجوه والنظائر وكتب اللغة، وتُحدَّث من واجهة التصدير في ضاد. المشروع ليس تابعاً رسمياً لضاد، والمصدر الرسمي هو dhadproject.org. License: `WaqfDPL-Khayri-Mulzim 1.0`. Tags: `Quran`.
 
 ### Tools
 
